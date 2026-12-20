@@ -1,0 +1,10 @@
+SymPy 1.14.0
+PASS: electric Weyl projection, general timelike rate, exterior criterion
+PASS: full 5D Einstein tensor, Ricci scalar, Riemann square, Weyl square, clock norm
+PASS: angular constraint propagation, radial and advanced-time acceleration
+PASS: fixed points, determinant, trace, parameter range, work law, lag and local curvature
+PASS: constant-ratio obstruction, including its nonzero constant term
+PASS: rr affine constraint and radial polynomial coefficients
+PASS: direct 6D Ricci, Einstein, trace, angular Hessian, profile derivative
+PASS: contracting exponents, power response, minimum, shifted work and convexity
+PASS: algebraic curvature symmetries, vanishing traces and Lorentzian square -16

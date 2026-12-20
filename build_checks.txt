@@ -1,0 +1,18 @@
+Reviewed 22-page PDF SHA-256  0810e299e3360ef9caafc5a2693bdd2525c51f2ef3340fa872ec003be14d69aa
+Review input matches the digest in the uploaded report.
+Review Appendix B numerical tests 187 OK, 0 mismatch.
+Review Appendix D curvature output in review_checks/algebra.log.
+Reference CSV unchanged  events.csv  e1d3cc5ca41d11ca1b75c3fd2a8e26b2c3a4b9e754720436c00e9b3a33479a38
+Reference CSV unchanged  scan.csv  f9288a6a5aaed7075c8995125ccb183967bd5a34b3899c556579d2096cb9a0ff
+Reference CSV unchanged  static.csv  70d24a9be8fd41221697da00c88635fcd44ae5ddc64d08e2b61d1608c4d0e0a1
+Reference CSV unchanged  toy.csv  8c967b34a060693d77b1bb77b245575f8dd7bb54d1adbae79f6a2e8f5e45da2b
+Reference CSV unchanged  toy_scales.csv  985be5ff447f2ad3ecdd9b0519d59a25f176e72d8ebd4d9de2ae9a6b2a727cc5
+Reference CSV unchanged  toy_shift.csv  cb2ba988d1817090fc53774431d95a5acf066e731033d721b740a4f6102e7e50
+Reference CSV unchanged  toy_shift_scales.csv  9638218403c51181302dde973ad7cefa8dcf5cda8b6c39c8952c82887458b659
+Reference CSV unchanged  trajectory.csv  5a26967216527e940b48e3e49345dc8d294f2213ae9db0ef27aaa410e23756fd
+Reference CSV unchanged  transfer.csv  7da3198a182802136d309995855ac29135b4efc23c9c73f7a0dc9e0c5398628c
+Added clock_domain.csv  8fcb8ca4939645a13e8163ec411ad3710e9f85d234c4066dd14aa20c53024650
+Numerical tolerances, status and maxima in verification.txt.
+Five regenerated tables match the embedded blocks in the source.
+XeLaTeX 24 pages. No unresolved references, warning messages, missing characters or box warnings.
+PDF byline verified. All pages rendered.

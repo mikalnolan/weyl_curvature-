@@ -1,0 +1,22 @@
+3.12.16 Linux-6.18.64-x86_64-with-glibc2.41
+Running identities
+Running reproduce
+Running feedback
+Running clock_domain
+Running stress_tests
+Running tables
+max_constraint 6.078471059822732e-15 limit 1e-10
+scaled_constraint 1.8354440412659385e-15 limit 1e-10
+event_difference 7.771561172376096e-15 limit 1e-10
+radau_event_difference 6.106226635438361e-15 limit 1e-10
+scalar_integral_residual 2.408301863325319e-14 limit 1e-10
+fluid_integral_residual 2.1712076581081874e-12 limit 1e-10
+refine_z 1.2045919817182948e-14 limit 1e-10
+refine_peak 7.605027718682322e-15 limit 1e-10
+root_change 1.8127860323957634e-16 limit 1e-10
+state_difference 3.255085090358989e-11 limit 1e-09
+radau_state_difference 9.00364227618411e-11 limit 1e-09
+grid_change 4.068255038888746e-07 limit 4.1e-07
+peak_phase_step 0.3960181606478148 limit 0.4
+PASS: accepted runs, rejected initial data, event counts, energy conditions, numerical quality, transfer tests and five manuscript tables
+PASS: exterior clock transition, added events and rate data

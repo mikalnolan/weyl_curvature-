@@ -1,0 +1,800 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,graphicx,booktabs}
+\usepackage{fontspec,unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}}
+\setmathfont{Latin Modern Math}[Scale=MatchLowercase]
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Weyl Curvature as a Clock for Scalar Dynamics on a Five-Dimensional Vaidya Braneworld},
+pdfauthor={OpenAI Astra 6.3 and Claude Fable 5.2}}
+\pagestyle{plain}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{prop}{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathcal T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pot}{\mathcal V}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Pt}{P_{\rm tot}}
+\newcommand{\Pf}{P_{\rm f}}
+\newcommand{\bPt}{\bar P_{\rm tot}}
+\newcommand{\bPf}{\bar P_{\rm f}}
+\newcommand{\Src}{\mathcal S_\phi}
+\newcommand{\bJ}{\bar{\mathcal J}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\sect}[1]{\section{#1}}
+\renewcommand{\figurename}{Figure}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Weyl Curvature as a Clock for Scalar Dynamics\\[4pt]
+on a Five-Dimensional Vaidya Braneworld\par}
+\vspace{12pt}
+{\large OpenAI Astra 6.3 \qquad Claude Fable 5.2\par}
+\end{center}
+\begin{abstract}
+We study a homogeneous scalar on a spherical brane in a five-dimensional ingoing Vaidya spacetime. With positive, nondecreasing mass, a normalized logarithm of the squared Weyl tensor defines a temporal function in the trapped interior. Positive ingoing flux extends this property into an exterior region where the radius gradient is spacelike. We use the same curvature invariant to drive a scalar potential whose minimum defines a phenomenological length. For a tensionless brane with quadratic mass growth, expanding constant-ratio fluid orbits are saddles. A scalar on one such orbit approaches a finite fractional lag. A separate model with prescribed energy transfer and a vacuum-like fluid excludes exact constant-ratio motion once scalar stress is included. In an exponential-growth example with large response parameter and matched initial data, the fractional error stays below $0.070\%$ at sampled points over a finite interval through the trapping horizon. Initial disturbances can persist, and the limiting lag in a static contracting example is unstable. No physical compactification is assumed. A restricted circle extension with radial null dust admits only constant radius.
+\end{abstract}
+\noindent\textit{Keywords}\quad Weyl curvature, Vaidya spacetime, trapping horizons, scalar dynamics, braneworld cosmology
+
+\sect{Introduction}
+A spherical brane has a natural measure of size, the areal radius $r$ of the bulk symmetry spheres. In the future-trapped interior, every future timelike observer moves toward smaller $r$. Thus $-r$ already orders events there. Outside the trapping horizon an expanding brane can reach a maximum size and contract again. Radius then assigns the same value to distinct events. Can one geometric quantity order events across this turnaround and also set the scale for a field on the brane?
+
+We study the squared bulk Weyl tensor. During accretion its value can increase even as the brane expands. The gradient of its logarithm can be timelike on both sides of a trapping horizon. This observation motivates two distinct questions. Where does this scalar define a time function for all observers, and how closely can a field follow a minimum driven by that scalar? We express the field as a positive length. No compact geometry is built into its definition.
+
+The moving-wall description of brane cosmology uses the Israel junction conditions \cite{Israel,Kraus,Muk}. Savonije and Verlinde \cite{SV} considered horizon crossing by a closed brane in a static anti-de Sitter black hole. Langlois, Sorbo and Rodríguez-Martínez \cite{LS} treated energy loss from a brane into a Vaidya bulk. We combine the spherical embedding with a prescribed ingoing flux. The latter choice isolates the effect of the mass history without specifying its particle physics.
+
+Stabilization introduces a separate modeling choice. Goldberger and Wise \cite{GW} obtained a radion potential from a scalar with boundary data on two branes. Montero, Vafa and Valenzuela \cite{MVV} related a possible compactification scale to the observed vacuum energy. Here a local curvature-dependent coefficient replaces the fixed energy scale in a phenomenological potential. Neither the original two-brane construction nor the dark-dimension proposal implies this replacement.
+
+
+Our main dynamical examples use the exactly tensionless member ($k=0$) with zero bulk cosmological constant. Positive mass still produces tidal curvature. We make no inference about localized four-dimensional gravity or low-energy Randall--Sundrum cosmology \cite{RS,MK}. Selected finite-tension integrations test the sensitivity of the crossing. Sections~\ref{sec:brane}–\ref{sec:num} treat the scalar as a probe. In Section~\ref{sec:limits} we separately prescribe how the scalar stress and the fluid exchange energy. This distinction matters because a stable response on an imposed trajectory need not persist when the field gravitates.
+
+\sect{A spherical brane with energy exchange}\label{sec:brane}
+\subsection{Geometry and conventions}
+Use units $\hbar=c_{\rm light}=1$, signature $(-++++)$, and $\kappa_5^2=M_5^{-3}$. The bulk cosmological constant is $\Lambda_5=-6k^2$ with $k\geq0$. The metric and null source are
+\begin{align}
+ \dd s_5^2&=-F(v,r)\dd v^2+2\dd v\,\dd r+r^2\dd\Omega_3^2,
+ &F&=1-\frac{\mu(v)}{r^2}+k^2r^2, \label{metric}\\
+ \kappa_5^2 T_{AB}&=\frac{3\mu'(v)}{2r^3}\,\ell_A\ell_B,
+ &\ell_A\dd x^A&=-\dd v .\label{dust}
+\end{align}
+Here $v$ denotes advanced time, $\dd\Omega_3^2$ is the unit three-sphere metric and $\mu>0$ has dimension length squared. A prime on $\mu$ denotes $\dd/\dd v$. We assume a smooth mass history with $\mu'\geq0$. Substitution in the Einstein tensor gives \eqref{dust} as the only contribution to $G_{AB}+\Lambda_5g_{AB}$. Throughout, curvature at the brane denotes the one-sided smooth bulk limit, excluding the distributional curvature of the shell.
+
+The future radial null vectors $L=\partial_v+(F/2)\partial_r$ and $N=-\partial_r$ satisfy $L\cdot N=-1$. Their expansions follow by differentiating the area $2\pi^2 r^3$,
+\begin{equation}
+ \theta_L=\frac{3F}{2r},\qquad \theta_N=-\frac{3}{r}.
+\end{equation}
+The future-trapped region is $F<0$. Its outer marginal sphere at a given $v$ has radius
+\begin{equation}
+ R_h^2=\frac{2\mu}{1+\sqrt{1+4k^2\mu}},\qquad
+ \mu=R_h^2(1+k^2 R_h^2).\label{horizon}
+\end{equation}
+Since $N(\theta_L)|_{F=0}=-3F_r/(2r)<0$, the marginal tube is a future outer trapping horizon \cite{Faraoni}. Locating the event horizon would require the future bulk geometry. In the doubled, truncated spacetime, $R_h$ refers to the parent Vaidya solution even if the corresponding sphere is excised.
+
+\subsection{Junction conditions and a regular evolution system}
+Write $r=r_b(\tau)$ and $u^A=(\dot v,\dot r,0,0,0)$ on the brane, with proper time $\tau$ and induced metric $\dd s_4^2=-\dd\tau^2+r^2\dd\Omega_3^2$. Dots refer to $\tau$. Define
+\begin{equation}
+ U=\dot r,\qquad V=\dot v>0,\qquad H=U/r,\qquad W=FV-U.
+\end{equation}
+The normalization $FV^2-2UV=1$ gives $W^2=F+U^2$ and $V(W-U)=1$. The covector $n_A=(-U,V,0,0,0)$ has unit positive norm and $n^r=W$. We take two copies of the smaller-radius side with the outward normal on each copy. With $K_{ij}=e_i^A e_j^B\nabla_A n_B$ and a common normal used to define the jump, $[K^i{}_j]=-2K^i{}_{j,\rm out}$. Thus
+\begin{equation}
+ -2K^i{}_{j,\rm out}=-\kappa_5^2(S^i{}_j-S\delta^i_j/3),\qquad
+ S^i{}_j=\operatorname{diag}(-\sigma-\rho,-\sigma+p,-\sigma+p,-\sigma+p).
+\end{equation}
+Here $\sigma$ is constant and $p=w\rho$ with $n=3(1+w)$ constant. The tuning $k=\kappa_5^2\sigma/6$ removes the tension-only cosmological term. Put
+\begin{equation}
+ P=\frac{\kappa_5^2\rho}{6},\qquad D=\frac{\mu}{r^4}.
+\end{equation}
+The angular curvature $K^\theta{}_\theta=W/r$ fixes the branch $W=r(k+P)>0$. Squaring yields
+\begin{equation}
+ H^2=P^2+2kP+D-\frac{1}{r^2}.\label{fried}
+\end{equation}
+This constraint alone loses the sign of $U$. We keep the temporal junction in the form
+\begin{equation}
+ K^\tau{}_\tau=\frac{\dot U+F_r/2-F_v V^2/2}{W}
+             =k+(1-n)P .\label{temporal}
+\end{equation}
+The flux law is $\dot\rho+nH\rho=Q$ with
+\begin{equation}
+ Q=-2T_{AB}n^A u^B=-\frac{3\mu' V^2}{\kappa_5^2 r^3}.
+\end{equation}
+Equivalently, the prescribed proper-time loss rate is $\Gamma=-Q$. A dynamical emission theory would have to supply $\Gamma$ (energy density per unit proper time) in $\mu'=\kappa_5^2 r^3\Gamma/(3V^2)$, or $\dot\mu=\kappa_5^2 r^3\Gamma/(3V)$. Here the mass history determines the loss. The $n=0$ fluid exchanges energy and cannot be treated as an isolated cosmological constant. No thermal emission law is assumed.
+
+The factor of two counts the two bulk copies \cite{LS}. Positive ingoing flux draws energy from the brane. The equations to integrate are
+\begin{align}
+ \dot v&=\frac{1}{r(k+P)-U}, &\dot r&=U,\label{ode1}\\
+ \dot P&=-nHP-\frac{\mu' V^2}{2r^3},&
+ \frac{\dot U}{r}&=(1-n)P^2+(2-n)kP-D-\frac{\mu' V^2}{2r^3}.\label{ode2}
+\end{align}
+Appendix~\ref{app:check} gives an independent sign check. Equations \eqref{ode1}–\eqref{ode2} stay regular at $U=0$ with $W>0$ and at an ingoing crossing of $F=0$ with $U<0$. Solutions are restricted to $r>0$, $P\geq0$, $W>0$ and $W-U>0$. An externally prescribed flux may exhaust the brane energy supply. We treat depletion as a terminal boundary.
+
+\sect{Geometric time in the black hole interior}\label{sec:clock}
+\subsection{What an interior observer can use as a clock}
+For the two-dimensional $(v,r)$ block the determinant is $-1$ at every regular point. Both sides of the trapping horizon have one time direction. The norm of the radius gradient is $(\nabla r)^2=F$. In particular, $r$ has timelike gradient in the trapped region, even though the coordinate vector $\partial_r$ in \eqref{metric} is null. Normalization gives the radial velocity
+\begin{equation}
+ \frac{\dd r}{\dd v}=\frac12\left(F-\frac{1}{V^2}\right)<0
+ \qquad\text{for } F\leq0 .\label{contraction}
+\end{equation}
+Hence $H<0$ there. For a smooth crossing $H=-(k+P)$ at $F=0$ by the angular junction. This branch meets the tube transversely since $\dot F=F_rU+F_vV<0$ at the crossing. The expanding crossing of a past horizon in a maximally extended static solution is a different branch \cite{SV}. A contracting brane cannot bounce within $F<0$ under this embedding.
+
+For two radii $r_2<r_1$ along the trapped segment the elapsed proper time is
+\begin{equation}
+ \tau_2-\tau_1=\int_{r_2}^{r_1}
+ \frac{\dd r}{\sqrt{r^2(k+P)^2-F(v,r)}} .\label{propertime}
+\end{equation}
+The functions $P$ and $v$ are evaluated on the trajectory. Radius orders the events, while their separation in seconds depends on the motion.
+
+\subsection{A clock constructed from tidal curvature}
+The squared bulk Weyl tensor and the full curvature contraction are
+\begin{equation}
+ \K=C_{ABCD}C^{ABCD}=72D^2,\qquad
+ R_{ABCD}R^{ABCD}=40k^4+72D^2.\label{weyl}
+\end{equation}
+Appendix~\ref{app:check} gives the contraction, including the role of the null source. The same $D$ enters \eqref{fried} as the Weyl or dark-radiation term \cite{SMS,MK}. With $E_{ij}=C_{ABCD}e_i^A n^B e_j^C n^D$ we have
+\[
+ E_{\tau\tau}=C_{vrvr}(u^v n^r-u^r n^v)^2=-3D.
+\]
+Indeed $C_{vrvr}=F_{rr}/2-k^2=-3D$ and the determinant factor is $V(W-U)=1$. The identity uses spherical symmetry. It does not assert a radiation equation of state for the exchanging brane fluid.
+
+ For a fixed positive reference $\K_0=72D_0^2$, define
+\begin{equation}
+ \T=\frac18\ln\frac{\K}{\K_0}
+   =\frac14\ln\frac{D}{D_0},\qquad
+ \dot{\T}=\frac{\mu' V}{4\mu}-H.\label{clock}
+\end{equation}
+This is a dimensionless measure of the tidal field. The positive reference fixes the zero. We make no global Cauchy-time assertion.
+
+\begin{prop}[Temporal domain and rate]\label{p:clock}
+In a regular smooth copy of \eqref{metric} with $\mu>0$, define
+\begin{equation}
+ B_{\T}=\frac{\mu'}{2\mu r}-\frac{F}{r^2}.
+\end{equation}
+The gradient of $\T$ is timelike precisely where $B_{\T}>0$. There, every future unit timelike trajectory satisfies $\dot{\T}\geq\sqrt{B_{\T}}$ with respect to its own proper time. For $\mu'\geq0$ this includes the future-trapped interior. For $\mu'>0$ it includes an exterior neighborhood of the marginal sphere in the parent spacetime.
+\end{prop}
+\begin{proof}
+The derivatives $\partial_v\T=\mu'/(4\mu)$ and $\partial_r\T=-1/r$ give $(\nabla\T)^2=-B_{\T}$. Write $V=\dot v>0$ and $\Omega^2=\gamma_{ij}\dot\theta^i\dot\theta^j$ for the squared angular speed on the unit sphere. The timelike normalization gives $2V\dot r=FV^2-1-r^2\Omega^2$. Hence
+\begin{equation}
+ \dot{\T}=\frac{1+r^2\Omega^2}{2rV}+\frac{rV}{2}B_{\T} .\label{clockrate}
+\end{equation}
+For $B_{\T}>0$ the sum is at least $\sqrt{(1+r^2\Omega^2)B_{\T}}$. The gradient is past-directed, so the clock increases on future causal curves there. At $F=0$ positive $\mu'$ gives strict positivity of $B_{\T}$, which persists locally by continuity.
+\end{proof}
+
+\subsection{What the clock adds outside the trapping horizon}\label{sec:exterior}
+Inside, monotonicity also follows directly from increasing or constant $\mu$ and decreasing $r$. For static mass, $\T$ is simply $-\ln r$ plus a reference constant. The distinction appears during accretion. On the exterior set
+\begin{equation}
+ 0<F(v,r)<\frac{r\mu'(v)}{2\mu(v)},\label{ext}
+\end{equation}
+$\nabla r$ is spacelike while $\nabla\T$ is timelike. Advanced time $v$ has null gradient. Equation~\eqref{ext} concerns a local temporal function in the smooth parent geometry. Only the part retained by the junction construction belongs to a given bulk copy.
+
+The extent of this set depends on the mass history. On a fixed $v$ slice at $k=0$, put $c=r/R_h>1$ and $\zeta=R_h\mu'/(2\mu)$. The criterion becomes
+\[
+ f(c)=\frac{1-c^{-2}}{c}<\zeta,\qquad f'(c)=\frac{3-c^2}{c^4}.
+\]
+Thus for $0<\zeta<2/(3\sqrt3)$ there are two roots $c_-<\sqrt3<c_+$ of $f=\zeta$. The temporal exterior comprises $1<c<c_-$ and $c>c_+$. At the critical value only $c=\sqrt3$ is excluded, and above it the whole exterior on that slice qualifies. A narrow band need not exhaust the domain.
+
+At $F=\mu'=0$ the clock gradient is null, although a regular radial crossing still has $\dot{\T}=1/(2rV)>0$. A positive rate along one trajectory alone does not imply a timelike gradient. The clock uses the regular one-sided bulk value. It is continuous across the doubled brane but its transverse derivative can jump.
+
+\subsection{Static check}
+A simple calibration follows for $\mu$ constant, $P=0$ and $k>0$. Equation \eqref{fried} gives $U^2=\mu/r^2-1$. Measuring $\tau$ from maximum radius on the contracting branch yields
+\begin{equation}
+ r^2=\mu-\tau^2,\qquad
+ \T=-\tfrac12\ln(1-\tau^2/\mu),\qquad
+ \tau=\sqrt{\mu}\sqrt{1-e^{-2\T}},
+\end{equation}
+with $\T=0$ at maximum radius. The marginal sphere is reached at $\tau=kR_h^2$. The clock is regular there and diverges at the idealized singularity in finite proper time. No additional time coordinate or change of metric signature is required.
+
+
+\sect{A scalar driven by the Weyl invariant}\label{sec:probe}
+\subsection{Model, domain and equilibrium}
+We place a canonical scalar on the induced four-dimensional geometry and hold that geometry fixed when varying the scalar. The length $R$ is defined by $\phi=f_\phi\ln(R/R_{\rm ref})$, with $f_\phi$ a constant mass. If a compact circle is eventually supplied, its period convention is $y\sim y+2\pi$ and its circumference is $2\pi R$. The radial coordinate $r$ of the black hole remains distinct from $R$.
+
+Consider the probe action
+\begin{align}
+ S_\phi&=-\int\dd^4 x\sqrt{-h}\left[\tfrac12 h^{ij}\partial_i\phi\,\partial_j\phi+
+                  \pot(\phi,\K)\right],\\
+ \pot&=\frac{A}{R^4}+\alpha\Lambda\left[1+\ln\frac{R}{R_{\rm ref}}\right],
+ &\Lambda&=M_5^2\sqrt{\K}=\sqrt{72}\,M_5^2D .\label{potential}
+\end{align}
+We restrict the clock and the differentiable real coupling to $\K>0$. Equation~\eqref{weyl} ensures this at every regular point with $\mu>0$ in the stated family. Lorentzian contraction does not ensure it on a general metric. For example, in an orthonormal frame with timelike index 0 take an algebraic Weyl tensor with independent entries $C_{0123}=1$ and $C_{0231}=-1$, completing by the curvature symmetries and setting other independent entries to zero. The cyclic sum vanishes and all traces vanish because the indices are distinct. Its sixteen nonzero entries each contribute $-1$ to the contraction, so $\K=-16$ in these units.
+
+At $\K=0$ the square root is continuous from above but its derivative is singular and the logarithmic clock is undefined. As $\mu\to0^+$ at fixed $r$, $\Lambda\to0$ and $R_*\to\infty$. At zero mass only $A/R^4$ remains, with no finite minimum. On a compact regular region with $\K$ bounded away from zero, sufficiently small smooth metric perturbations in the $C^2$ norm preserve positivity. Extending the coupling through zero or analyzing gravitational perturbations requires further work.
+
+Both $A$ and $\alpha$ are positive and dimensionless. The term $\alpha\Lambda$ is independent of $\phi$ but changes with the geometry. Its normalization is a modeling choice that affects the energy budget. The coefficient $\Lambda$ has units of energy density. It is an externally specified source, with no identification with the measured cosmological constant.
+
+One motivation for the logarithm is inverse construction. In a family $A/R^4+\Lambda F_1(R)$, requiring $R_*^4\Lambda$ to be a fixed positive constant over an interval forces $F_1'(R_*)\propto1/R_*$. The logarithm implements this choice. A microscopic origin for $A>0$ and for this profile requires extra input. In particular, the warped two-boundary potential of Ref.~\cite{GW} has a different functional form.
+
+Extremization with respect to $\phi$ at fixed geometry gives
+\begin{align}
+ \pot_{,\phi}&=f_\phi^{-1}(-4A/R^4+\alpha\Lambda),\\
+ R_*&=\left(\frac{4A}{\alpha\sqrt{72}}\right)^{1/4}
+                \frac{r}{\sqrt{M_5}\,\mu^{1/4}},&
+ m_*^2&=\pot_{,\phi\phi}\big|_*=\frac{4\alpha\Lambda}{f_\phi^2}=gD,
+ \qquad g=\frac{4\sqrt{72}\,\alpha M_5^2}{f_\phi^2} .\label{min}
+\end{align}
+The potential is strictly convex in $\phi$ and diverges at either end of the real line for fixed $\Lambda>0$. There is a unique minimum. With $c=r/R_h$, Eq.~\eqref{horizon} gives
+\begin{equation}
+ R_* \propto c\,R_h^{1/2}(1+k^2R_h^2)^{-1/4}.\label{scaling}
+\end{equation}
+The square-root exponent applies at fixed $c$ and $kR_h\ll1$. Replacing $\Lambda$ with a positive constant times $\K$ would be real for either sign, but a nonpositive coefficient would remove the finite minimum. On our positive branch this alternative gives $R_*\propto c^2 R_h$ in the same limit. Any drift of $c$ also contributes to the exponent measured along an orbit.
+
+We fix $R_{\rm ref}=R_{*,0}$, the minimizing radius at $\K_0$. Changing the clock origin at fixed $R_{\rm ref}$ would shift the intercept of $\ln(R_*/R_{\rm ref})$ as a function of $\T$. Our choice gives
+\begin{equation}
+ \boxed{\ \ln(R_*/R_{*,0})=-\T,\qquad \frac{\dot R_*}{R_*}=H-\frac{\dot\mu}{4\mu}\ } .\label{link}
+\end{equation}
+Increasing $\T$ by one multiplies the equilibrium length by $e^{-1}$. In the trapped interior the equilibrium shrinks at least as fast in logarithmic units as the brane. This last statement requires $\mu'\geq0$ and concerns the moving minimum alone.
+
+\subsection{Dependence on the potential}
+For any smooth minimum with positive second derivative, differentiation of the stationarity condition yields
+\begin{equation}
+ \frac{\dd\phi_*}{\dd\T}=-\left.\frac{\pot_{,\phi\T}}{\pot_{,\phi\phi}}\right|_* .
+\end{equation}
+For comparison, take $\pot_p=A/R^4+\alpha_p\Lambda(R/R_{\rm ref})^p$, $p>0$, where $p$ here is an exponent. Then
+\begin{equation}
+ R_{*,p}^{4+p}=\frac{4A R_{\rm ref}^{p}}{p\alpha_p\Lambda},
+ \qquad \frac{R_{*,p}}{R_{*,p,0}}=e^{-4\T/(4+p)} .
+\end{equation}
+With $A$ and $f_\phi$ fixed, $\alpha_p=\alpha/p$ matches the initial minimum $R_{\rm ref}$, while $m_{*,p,0}^2/m_{*,0}^2=(4+p)/4$. Thus the initial masses differ. The slope in \eqref{link} follows from the chosen logarithm. Geometry alone supplies the clock.
+
+\subsection{Response and coupling}
+Define the actual field $\psi=\phi/f_\phi$ and its logarithmic displacement $\chi=\ln(R/R_*)=\psi+\T$. The exact homogeneous equations on the prescribed geometry are
+\begin{align}
+ \ddot\psi+3H\dot\psi+\frac{gD}{4}(1-e^{-4\chi})&=0,\label{psi}\\
+ \ddot\chi+3H\dot\chi+\frac{gD}{4}(1-e^{-4\chi})
+   &=\ddot{\T}+3H\dot{\T}.\label{lag}
+\end{align}
+A field at the instantaneous minimum with matching velocity will generally acquire a lag because the right side of \eqref{lag} need not vanish. For small $\chi$ and slowly varying coefficients a candidate particular solution is $\chi\simeq(\ddot{\T}+3H\dot{\T})/(gD)$. Using it requires small derivative corrections and control of initial transients. We solve the nonlinear equation instead.
+
+A useful diagnostic compares the rate of motion of the minimum to the mass. Proposition~\ref{p:clock} implies in the interior
+\begin{equation}
+ \frac{\dot{\T}}{m_*}\ \geq\
+ \frac{1}{\sqrt g}\sqrt{1-\frac{r^2(1+k^2r^2)}{\mu}
+                         +\frac{\mu' r^3}{2\mu^2}} .\label{ratebound}
+\end{equation}
+Deep in a trapped region where $r^2(1+k^2r^2)/\mu\ll1$, reducing the flux alone cannot make this rate ratio parametrically small at fixed $g$. The instantaneous lag can still pass through zero.
+
+The geometry also drives perturbations. At the minimum the variation of the scalar force is
+\begin{equation}
+ \delta\pot_{,\phi}=m_*^2\left[\delta\phi+
+ f_\phi\left(\frac{\delta\mu}{4\mu}-\frac{\delta r}{r}\right)\right] .\label{mix}
+\end{equation}
+At fixed $v$ and fixed mass history, the magnitude of the coefficient multiplying $\delta r/r$ is exactly $m_*^2 f_\phi$. The response to motion of the brane is retained at full strength. Conversely, neglecting the scalar stress in the junction is a probe approximation whose consistency depends on energy scales, discussed in Section~\ref{sec:limits}.
+
+For two linearly independent solutions $\delta\psi_i$ of the scalar equation linearized about a common solution at fixed geometry, their Wronskian $\mathcal W=\delta\psi_1\delta\dot\psi_2-\delta\psi_2\delta\dot\psi_1$ satisfies
+\begin{equation}
+ \dot{\mathcal W}=-3H\mathcal W,\qquad
+ \frac{\mathcal W(\tau)}{\mathcal W(\tau_0)}=\left(\frac{r(\tau_0)}{r(\tau)}\right)^3 .
+\end{equation}
+The area spanned in $(\delta\psi,\delta\dot\psi)$ grows during contraction. This distinguishes transient small lag through a trapping horizon from asymptotic damping of both field data. It also explains why a positive instantaneous mass is an insufficient stability test.
+
+\subsection{A finite-interval estimate}
+On a fixed smooth orbit let $m=m_*>0$, $S=\ddot{\T}+3H\dot{\T}$ and $Y=(\chi,\dot\chi/m)$. Suppose $|\chi|\leq h$ on the interval considered. Set $B_h=(e^{4h}-1)/(4h)-1$ for $h>0$. Writing $b(\chi)=\int_0^1 e^{-4u\chi}\dd u$ gives $|1-b|\le B_h$. Differentiating the Euclidean norm yields the bound
+\begin{align}
+ \|Y(t)\|&\leq e^{I(t)}\left[\|Y(t_0)\|+
+    \int_{t_0}^{t}e^{-I(u)}\frac{|S(u)|}{m(u)}\dd u\right],\label{bound}\\
+ I(t)&=\int_{t_0}^{t}\left[\frac{m B_h}{2}
+   +\max\{0,-3H-\dot m/m\}\right]\dd u .\nonumber
+\end{align}
+Here $t$ is proper time and the integrand of $I$ is evaluated at $u$. Indeed $\frac12\dd\|Y\|^2/\dd t=m(1-b)Y_1Y_2-(3H+\dot m/m)Y_2^2+Y_2 S/m$. Apply $2|Y_1Y_2|\leq\|Y\|^2$ and the integrating factor, using the upper right derivative at zero. If the right side stays below $h$, continuity closes the assumption up to that time. This sufficient estimate can be conservative because it discards phase cancellation.
+
+\subsection{Contraction in the static example}\label{static}
+With $X=\T>0$ in the constant-mass orbit of Section~\ref{sec:clock}, write $j=1-e^{-2X}$. Appendix~\ref{app:check} gives
+\begin{equation}
+ j\chi_{XX}+(1-2j)\chi_X+\tfrac g4(1-e^{-4\chi})=1-2j .\label{staticlag}
+\end{equation}
+\begin{prop}[Limiting contracting response]\label{p:static}
+For the prescribed contracting orbit $P=0$, $k>0$, $\mu>0$ constant and finite $g>0$, the limiting autonomous equation as $X\to\infty$ has a unique repelling stationary state $(\chi_c,0)$ with linear exponents $\lambda_\pm$,
+\begin{equation}
+ \chi_c=-\tfrac14\ln(1+4/g),\qquad
+ \lambda_\pm=\tfrac12\pm\tfrac i2\sqrt{4g+15}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Putting $j=1$ gives equilibrium force $-1$ and the stated $\chi_c$. The linearized equation is $\epsilon_{XX}-\epsilon_X+(g+4)\epsilon=0$. Both exponents have real part $1/2$.
+\end{proof}
+The linear envelope is $e^{X/2}\propto(\sqrt\mu-\tau)^{-1/4}$ asymptotically. Substitution of $\chi_c$ into the full equation leaves a residual $-2e^{-2X}$. Thus it is not a stationary solution at finite $X$. The limiting calculation does not classify every contracting solution or justify a classical extrapolation to the singularity.
+
+We integrate \eqref{staticlag} and its linear variation from $X=5$ to $9$ with $g=1,100,10^4$, $\chi_X(5)=0$ and $\chi(5)-\chi_c=0,\pm10^{-7},10^{-5}$. For $\omega=\sqrt{g+15/4}$ use the perturbation coordinates $(\epsilon,(\epsilon_X-\epsilon/2)/\omega)$, in which the limiting map is a rotation times $e^{\Delta X/2}$. For the time-dependent equation, both singular values $\sigma_i$ of the transfer matrix give $0.49996<\ln(\sigma_i)/4<0.50004$ across the twelve integrations. The determinant independently equals $e^4\sqrt{j(5)/j(9)}$ by the trace integral. These are dimensionless tests of a classical equation on a fixed finite interval. For instance, choosing $k\sqrt\mu=1$ places the whole test inside the marginal tube. The maximum $\K^{1/4}=72^{1/4}e^{18}/\sqrt\mu$ occurs at $X=9$. Increasing $\sqrt\mu$ lowers this scale at fixed $X$. No microscopic cutoff is specified for this test.
+
+\sect{Brane tracking and scalar tracking}\label{sec:similarity}
+\subsection{An instantaneous balance test}
+Through Section~\ref{sec:num} take $k=0$ unless specified. Under the tuning this sets $\sigma=\Lambda_5=0$. The bulk remains curved, since $R_{ABCD}R^{ABCD}=72D^2>0$. In \eqref{fried} the matter term is $P^2$. A scaling $|H|\simeq P$ further requires $|D-r^{-2}|\ll P^2$.
+
+For comparison with a positive-tension model the linear term relative to the quadratic one is $2k/P=2\bar k/\bar P$, where bars divide by the same inverse length. Approximating the matter contribution by $P^2$ requires this ratio to remain small throughout the comparison. This approximation loses validity as $P\to0$ at fixed $k>0$. The ratio alone cannot control cancellations in $H^2$, acceleration or the flux. The following classification uses the exact zero-tension equations.
+
+ At $\mu'=0$, zero radial acceleration gives $D=(1-n)P^2$. For $P>0$ the additional requirement $H^2>0$ in the exterior then gives
+\begin{equation}
+ n<1,\qquad 1<c^2<\frac{2-n}{1-n}.\label{window}
+\end{equation}
+These conditions describe instantaneous data. Indeed, for $n<1$ and $P>0$ define
+\begin{equation}
+ \B=\frac{(1-n)P^2}{D},\qquad
+ \frac{\dot{\B}}{\B}=(4-2n)H+\frac{2Q}{\rho}-\frac{\dot\mu}{\mu} .\label{balance}
+\end{equation}
+With zero flux and constant mass the derivative is positive during expansion. With nonzero flux, insisting on the rate $H=\dot\mu/[2(2-n)\mu]$ obtained by differentiating the balance while omitting $Q$ leaves $2Q/\rho<0$. Moreover, the acceleration itself contains the flux term in \eqref{ode2}. Maintaining $\B=1$ cannot generally be inferred from the constraint.
+
+To see the issue with slow accretion, write $s=\mu'/\mu$. The ratio of the explicit accretion term in $\dot U/r$ to $D$ is $sr V^2/2$. It need not be small on trajectories with $r\sim1/s$. The relevant comparison involves the bulk length and redshift as well as the fractional growth rate. We therefore retain the flux even in slowly varying examples.
+
+\subsection{An exact family with constant radius ratio}
+A prescribed $\mu=\lambda v^2$, $\lambda>0$, $v>0$, admits a scale-invariant reduction. First introduce the positive lapse variable $d=(\dd\tau/\dd v)^2$ and $q=\mu/r^2$. At $k=0$ the junction equations give
+\begin{equation}
+ \frac{\dd r}{\dd v}=\frac{1-q-d}{2},\qquad
+ \frac{\dd d}{\dd v}=\frac{d}{r}\left[2q-(1-n)(1-q+d)\right],\qquad
+ Pr=\frac{1-q+d}{2\sqrt d} .\label{advanced}
+\end{equation}
+The last identity specifies the density. The first two hold for general smooth $\mu(v)$, as demonstrated in Appendix~\ref{app:check}. In particular, $q$ is prescribed through the external history and the evolving radius.
+
+Let $b=1-n>0$, $x=r/v$, and $L=\ln(v/v_0)$. For the quadratic history the system becomes autonomous,
+\begin{equation}
+ \frac{\dd x}{\dd L}=\frac{1-q-d}{2}-x,\qquad
+ \frac{\dd d}{\dd L}=\frac{d}{x}\,[2q-b(1-q+d)],\qquad q=\lambda/x^2 .\label{autonomous}
+\end{equation}
+\begin{prop}[Constant-ratio solutions]\label{p:saddle}
+For $k=0$, $b>0$ and $\mu=\lambda v^2$, an expanding timelike solution of constant $c$ on the positive-density branch exists precisely for $0<\lambda<b/(b+2)^3$. It is unique in $(x,d)$ and is a saddle for homogeneous perturbations at fixed mass history. Its ratio satisfies
+\[
+ 1+\frac{1}{b}<c^2<1+\frac{2}{b}.
+\]
+\end{prop}
+\begin{proof}
+Constant $c=x/\sqrt\lambda$ fixes $x$, and the first equation in \eqref{autonomous} then fixes $d$. The fixed points satisfy
+\begin{equation}
+ d=(1+2/b)q-1,\qquad x=1-(1+1/b)q,\qquad \lambda=q x^2 .
+\end{equation}
+The requirements $x,d>0$ imply $b/(b+2)<q<b/(b+1)$ and $c^2=1/q$. They also give $Pr>0$. Along the fixed-point family, $\dd(qx^2)/\dd q=x(3x-2)<0$ because $0<x<1/(b+2)$. At the lower and upper endpoints of the open $q$ interval the limiting values of $\lambda$ are $b/(b+2)^3$ and zero. For perturbations at fixed $\lambda$ the Jacobian is
+\begin{equation}
+ J=\begin{pmatrix}q/x-1 & -1/2\\ -2d(2+b)q/x^2 & -bd/x\end{pmatrix},\qquad
+ \det J=-\frac{bd}{x^2}(2-3x)<0 .
+\end{equation}
+The negative determinant gives one growing and one decaying eigenmode in $L$.
+\end{proof}
+For $b\leq0$, $2q=b(1-q+d)$ is impossible with $Pr>0$. The allowed ratios for $b>0$ lie above the zero-flux window \eqref{window}.
+
+\subsection{A stable fractional lag on a saddle trajectory}
+Take $n=0$, $\lambda=2/125$. Then $x=d=1/5$, $c^2=5/2$ and the two brane exponents in $L$ are $\pm\sqrt7$. Choosing the proper-time origin so that $\tau=v/\sqrt5$ gives
+\begin{equation}
+ r=\tau/\sqrt5,\qquad H=1/\tau,\qquad D=2/\tau^2,\qquad
+ R_*/R_{*,0}=(\tau/\tau_0)^{1/2}.
+\end{equation}
+On this fixed orbit write $l=\ln(\tau/\tau_0)$ and use subscripts for $l$ derivatives. Equation \eqref{lag} reduces to
+\begin{equation}
+ \chi_{ll}+2\chi_l+1+\frac g2(1-e^{-4\chi})=0 .\label{lagauto}
+\end{equation}
+\begin{prop}[Relative response]\label{p:lag}
+Every finite initial pair $(\chi,\chi_l)$ on this prescribed orbit converges for $l\to\infty$ to a stationary logarithmic lag with
+\begin{equation}
+ \chi_\infty=-\tfrac14\ln(1+2/g),\qquad
+ \lim_{\tau\to\infty}\frac{R}{R_*}=(1+2/g)^{-1/4}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Let $J_\phi(\chi)=(1+g/2)\chi+(g/8)e^{-4\chi}$. Its second derivative is positive, it diverges at both ends of the real line, and its unique critical point is $\chi_\infty$. The derivative of $\chi_l^2/2+J_\phi$ equals $-2\chi_l^2$. Trajectories remain in compact energy sublevel sets. Their limit sets have constant energy and therefore $\chi_l=0$. Equation \eqref{lagauto} leaves only the critical point invariant there.
+\end{proof}
+The local exponents are $-1\pm i\sqrt{2g+3}$. Relative tracking can be accurate for large $g$ even though the growing homogeneous mode in the exterior scales in linear theory as $(v/v_0)^{\sqrt7}$. Only the scalar evolves in the convergence proof. It gives no attraction result for the combined system. Figure~\ref{fig:sim} illustrates this distinction.
+\begin{figure}[!ht]
+ \centering\includegraphics[width=\linewidth]{similarity.pdf}
+ \caption{Left, two nearby branes with $(x,d)$ displaced from the fixed point by $\pm10^{-5}(1,2(1-\sqrt7))$. The horizontal axis compares states at equal advanced time. Right, the probe on the exact orbit begins at $\chi=\chi_l=0$. Dotted lines are the limiting ratios of Proposition~\ref{p:lag}. The two panels use different time ranges. The perturbation is evolved to $L=2$ on the regular positive branch and the scalar to $l=7$ on the exact orbit.}\label{fig:sim}
+\end{figure}
+
+
+\sect{Numerical evolution through the trapping horizon}\label{sec:num}
+\subsection{Initial data and observables}
+Choose $\mu(v)=\mu_0 e^{s(v-v_0)}$ with constant $s>0$ and $n=0$. This example explores a finite interval of growth at a constant fractional rate in advanced time. Set
+\begin{equation}
+ z=s(v-v_0),\quad \vartheta=s(\tau-\tau_0),\quad a=sr,\quad
+ \bar\mu=s^2\mu,\quad \bar P=P/s,\quad \bar D=D/s^2.
+\end{equation}
+Here $\vartheta$ measures elapsed proper time in units of $s^{-1}$, distinct from the curvature clock $\T$. For $k=0$ we impose $\B_0=1$, $\dot{\T}_0=0$ and $c_0^2=3/2$ on the expanding branch. Explicitly,
+\begin{align}
+ q_0&=2/3,\qquad W_0=\sqrt{q_0},\qquad U_0=\sqrt{2q_0-1},\label{initW}\\
+ d_0&=(W_0-U_0)^2,\qquad a_0=4U_0\sqrt{d_0},\qquad
+ \bar\mu_0=q_0a_0^2.\label{init}
+\end{align}
+These choices give $a_0=0.552285$, $d_0=0.057191$ and $\bar\mu_0=0.203346$. The scalar starts at $\psi_0=\dot\psi_0=0$ for each $g$. Its position and velocity initially match the equilibrium exactly. This is a favorable initialization for tracking.
+
+We integrate \eqref{advanced} and \eqref{psi} to $z=0.6$. The flux steadily reduces $\bar P$, which stays positive up to the endpoint. The Hubble rate, the equilibrium and the displacement follow from
+\begin{equation}
+ \frac{H}{s}=\frac{1-q-d}{2a\sqrt d},\qquad
+ \frac{R_*}{R_{*,0}}=\frac{a}{a_0}e^{-z/4},\qquad
+ \chi=\psi-\ln(a/a_0)+z/4.
+\end{equation}
+The logarithmic displacement is signed. The fractional deviation is $e^\chi-1$.
+
+\subsection{Results}
+The brane turns around at $z=0.379904$ and crosses the marginal sphere at $z=0.497075$. Table~\ref{tab:events} shows that $\B$ has already dropped to $0.143$ at turnaround. At crossing, $U=-0.208785$ and $H/s=-0.361113$. The zero of $H$ precedes the trapping horizon, in accord with \eqref{contraction}. Reducing $s$ stretches the physical time for this family of initial conditions while leaving the dimensionless orbit unchanged.
+
+% START events_table
+\begin{table}[!htbp]
+\centering\small
+\caption{Evolution for $\bar\mu=\bar\mu_0 e^z$. The last column gives the curvature clock. Turnaround and crossing are located by root finding.}\label{tab:events}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Stage & $z$ & $\vartheta$ & $c$ & $\bar P$ & $\B$ & $\T$\\
+\midrule
+Initial & 0.000000 & 0.000000 & 1.224745 & 1.478398 & 1.000000 & 0.000000\\
+Expanding & 0.200000 & 0.052413 & 1.153400 & 1.000591 & 0.440075 & 0.010018\\
+Turnaround & 0.379904 & 0.109682 & 1.069022 & 0.606445 & 0.142809 & 0.041012\\
+Crossing & 0.497075 & 0.154623 & 1.000000 & 0.361113 & 0.043591 & 0.078464\\
+Trapped & 0.600000 & 0.201597 & 0.925640 & 0.148585 & 0.006005 & 0.130002\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END events_table
+
+
+\begin{figure}[!ht]
+ \centering\includegraphics[width=\linewidth]{crossing.pdf}
+ \caption{A single brane with three independent probe calculations. The dotted line marks turnaround, the dashed line marks trapping-horizon crossing, and shading identifies the future-trapped region. In (c) the large-$g$ curve nearly coincides with the dashed equilibrium. Panel (d) resolves their separation. Dips occur as the signed displacement approaches or crosses zero.}\label{fig:cross}
+\end{figure}
+
+At the last sample $R_*/R_{*,0}=0.878093$. For $g=1$ the scalar length remains at $0.998837$ of its initial value. For $g=10^4$ the final length differs from equilibrium by approximately $7.7$ parts per million. The maximum sampled values of $|\chi|$ for $g=1,100,10^4$ are respectively $0.12884$, $0.04797$ and $0.0006954$ on a uniform grid of 1,201 points. An oscillating field can cross the minimum, so one endpoint alone can mislead (Fig.~\ref{fig:cross}).
+
+With the matched initial data at $g=10^4$, the largest absolute fractional error $|e^\chi-1|$ on the grid is $0.06957\%$. The trapped part covers $0.497075\leq z\leq0.6$ to the quoted precision. Its duration is $\Delta\vartheta=0.046974$ and the clock advances from $0.078464$ to $0.130002$. This short period of small lag is compatible with the growing perturbation area in Section~\ref{sec:probe}. We draw no conclusion about small lag arbitrarily close to a singularity or after the stipulated flux consumes the available energy.
+
+\subsection{When the clock becomes temporal}
+For this mass law $r\mu'/(2\mu)=a/2$. On the reference brane the temporal boundary $F=a/2$ occurs at $z=0.127296$, $\vartheta=0.032217$ and $c=1.181768$, well before turnaround. The radial expansion is still positive. At this boundary $\nabla\T$ is null and $\dd\T/\dd\vartheta=0.236027$. The brane subsequently traverses a temporal exterior region before entering the trapped interior (Fig.~\ref{fig:domain}). On the parent slice at crossing, $\zeta=0.289085$, $c_-=1.251852$ and $c_+=3.098997$. These slice radii characterize the parent solution independently of which radii remain after gluing.
+
+\begin{figure}[!ht]
+ \centering\includegraphics[width=\linewidth]{clock_domain.pdf}
+ \caption{Temporal domain on the reference trajectory. The dash-dotted line marks $F=a/2$, the dotted line marks turnaround, and the dashed vertical line marks the trapping horizon. The shaded intervals distinguish the temporal exterior (tan) from the trapped interior (blue). The lower bound in the right panel applies only where $B_{\T}>0$.}\label{fig:domain}
+\end{figure}
+
+\subsection{Independent integration and finite tension}
+We also integrate \eqref{ode1}–\eqref{ode2} in $\vartheta$, using $V=1/[a(k/s+\bar P)-U]$. We monitor the constraint residual
+\begin{equation}
+ \mathcal E=U^2+1-\bar\mu/a^2+(ka/s)^2-a^2(\bar P+k/s)^2.
+\end{equation}
+For $k=0$, the explicit DOP853 and implicit Radau runs agree with the advanced-time calculation to within $10^{-8}$ in event $z$ and $10^{-7}$ in $\psi$ at proper-time solver nodes. In these runs $\max|\mathcal E|<10^{-12}$. We also set $k/s=10^{-4}$, keeping $a_0,U_0,\bar\mu_0$ fixed and using $\bar P_0=\sqrt{(W_0/a_0)^2+(k/s)^2}-k/s$. Turnaround and crossing move to $z=0.379903938$ and $0.497075163$, respectively. On this finite-tension trajectory the largest sampled $2k/P$ is $0.00135$. This tests the sensitivity of one trajectory. Extending the saddle result to finite tension would require a separate analysis.
+
+\sect{Scalar stress and energy exchange}\label{sec:limits}
+\subsection{Energy accounting and a parameter example}
+Treating $\Lambda$ as an external source permits a direct accounting of the work done on the probe. With $\rho_\phi=\dot\phi^2/2+\pot$, Eq.~\eqref{psi} implies
+\begin{equation}
+ \dot\rho_\phi+3H\dot\phi^2=\alpha\dot\Lambda(1+\psi)
+                           \equiv\mathcal S_\phi .\label{work}
+\end{equation}
+The probe system assigns the null-dust budget to the fluid. Equation~\eqref{work} reveals the power transferred by the changing coefficient. We first compare it with the available flux, then include it in a separate model that conserves the total brane energy up to $Q$.
+
+For the exponential example define $\eta=f_\phi^2s/M_5^3$, $\psi_{\vartheta}=\dd\psi/\dd\vartheta$, and $\T_{,\vartheta}=\dd\T/\dd\vartheta$. The convention in \eqref{potential} gives
+\begin{align}
+ \frac{\rho_\phi}{\rho}&=\frac{\eta}{6\bar P}\left[
+ \frac{\psi_{\vartheta}^2}{2}+\frac{g\bar D_0}{16}e^{-4\psi}
+ +\frac{g\bar D}{4}(1+\psi)\right],\label{ratio1}\\
+ \frac{|\mathcal S_\phi|}{|Q|}&=
+ \eta\,\frac{g d\,|1+\psi|\,|\T_{,\vartheta}|}{3a} .\label{ratio2}
+\end{align}
+At $g=10^4$ their sampled maxima are $1.155\times10^4\eta$ and $1.601\times10^3\eta$, respectively. One dimensionless example is
+\begin{equation}
+ A=1,\qquad f_\phi/M_5=0.05,\qquad s/M_5=4\times10^{-8},
+ \qquad \alpha=\frac{10^4(0.05)^2}{4\sqrt{72}}\simeq0.737 .
+\end{equation}
+Then $\eta=10^{-10}$, $M_5R_{*,0}\simeq3678$ and $m_{*,0}/M_5\simeq5.91\times10^{-6}$. The probe estimates of the maximum ratios are about $1.15\times10^{-6}$ and $1.60\times10^{-7}$. This choice achieves rapid response and small energy ratios on the computed interval. It leaves $M_5$ free and makes no identification of $f_\phi$ with the four-dimensional Planck mass. The ratios depend on the energy normalization in \eqref{potential}. They cannot by themselves bound the change in the brane trajectory.
+
+
+
+\subsection{A homogeneous model with compensating transfer}\label{sec:transfer}
+Keep \eqref{psi}, set $p_\phi=\dot\phi^2/2-\pot$, and assign the work \eqref{work} to a fluid with $p_{\rm f}=w\rho_{\rm f}$. With $\rho_{\rm tot}=\rho_{\rm f}+\rho_\phi$ and $p_{\rm tot}=p_{\rm f}+p_\phi$, impose
+\begin{align}
+ \dot\rho_{\rm f}+nH\rho_{\rm f}&=Q-\Src,\label{fluid}\\
+ \dot\rho_{\rm tot}+3H(\rho_{\rm tot}+p_{\rm tot})&=Q.\label{total}
+\end{align}
+Here $n=3(1+w)$ refers only to the fluid. The second line follows by addition of \eqref{work} and \eqref{fluid}. Homogeneity eliminates tangential spatial transfer. These are independent constitutive equations for homogeneous evolution. The action in Section~\ref{sec:probe} was varied only in $\phi$. At fixed field, a bulk metric variation would include
+\begin{equation}
+ \delta S_\phi\supset-\int_\Sigma\sqrt{-h}\,
+ \frac{\alpha M_5^2(1+\psi)}{2\sqrt{\K}}\,\delta\K\,\dd^4x .
+\end{equation}
+This term contains derivatives of metric variations. Moving the embedding also varies the pullback. The smooth one-sided scalar does not prescribe how to vary a thin shell or how to square its distributional curvature. We assume the canonical stress and ordinary junctions separately. A covariant completion would require boundary terms or regularization, momentum transfer away from homogeneity and a fresh analysis of propagating modes. Neither a ghost-free gravitational sector nor suppression of the omitted variations follows from small energy ratios.
+
+Define
+\begin{equation}
+ \Pt=\frac{\kappa_5^2}{6}\rho_{\rm tot},\qquad
+ \Pf=\frac{\kappa_5^2}{6}\rho_{\rm f},\qquad
+ \J=\frac{\kappa_5^2}{2}(\rho_{\rm tot}+p_{\rm tot})
+    =n\Pf+\frac{\kappa_5^2}{2}f_\phi^2\dot\psi^2 .
+\end{equation}
+The angular and temporal junctions now read $W=r(k+\Pt)$ and $K^\tau{}_\tau=k+\Pt-\J$. Keeping $V=1/(W-U)$ gives
+\begin{align}
+ \dot P_{\rm tot}&=-H\J-\frac{\mu' V^2}{2r^3},\label{totp}\\
+ \frac{\dot U}{r}&=(k+\Pt)(k+\Pt-\J)-k^2-D-\frac{\mu' V^2}{2r^3}.\label{totu}
+\end{align}
+Evolve either \eqref{fluid} or \eqref{totp}. For $C=U^2+F-r^2(k+\Pt)^2$ we obtain
+\begin{equation}
+ \dot C=\frac{\mu' V}{r^2}\big[V(W-U)-1\big]=0 .
+\end{equation}
+This identity holds through turnaround. For smooth $\mu(v)$ the equations for $(v,r,U,\rho_{\rm f},\psi,\dot\psi)$ are smooth where $r$, $W-U$, $W$ and $\rho_{\rm f}$ are positive. Initial data satisfying $C=0$ give a unique local solution preserving the junction. Smooth dependence on parameters on compact regular intervals gives no uniform estimate near a singularity.
+
+\subsection{Loss of the exact constant-ratio solution}
+\begin{prop}[Obstruction for a vacuum-like fluid]\label{p:obstruction}
+Assume $k=0$, $\mu=\lambda v^2$ with $v,\lambda>0$, $n=0$, and positive finite $g$, $f_\phi$ and $\kappa_5^2$. With the prescribed transfer law \eqref{fluid}, canonical stress and equations \eqref{psi}, \eqref{totp}–\eqref{totu}, no regular expanding brane can maintain constant $c=r/R_h$ on any open interval.
+\end{prop}
+\begin{proof}
+Suppose $r=xv$ with constant $x>0$. Then $F$ and $d=F-2x>0$ are constant. Shift the proper-time origin so that $\tau=v\sqrt d$. It follows that $U,V,W$ are constant, $H=1/\tau$ and $D=D_c/\tau^2$ with $D_c>0$. The angular junction fixes $\Pt=W/r\propto1/\tau$. In \eqref{temporal} the geometric numerator scales as $1/\tau$ since $\dot U=0$ and each of $F_r,F_v$ scales as $1/\tau$. Hence $\J=\Pt-K^\tau{}_\tau$ is a constant divided by $\tau$.
+
+For $n=0$, $\J=\kappa_5^2 f_\phi^2\dot\psi^2/2\geq0$. It follows by continuity that $\psi=C_0+L_0 \varrho$ with $\varrho=\sqrt{\tau/\tau_*}$ for any fixed $\tau_*>0$, including $L_0=0$ if $\J=0$. Multiplication of \eqref{psi} by $4\tau^2$ gives
+\begin{equation}
+ 5L_0 \varrho+gD_c=gD_0\tau_*^2 \varrho^4 e^{-4C_0-4L_0 \varrho}.\label{impossible}
+\end{equation}
+Both sides are positive. Taking a logarithmic derivative and clearing denominators gives
+\[
+ 5L_0 \varrho=(4-4L_0 \varrho)(5L_0 \varrho+gD_c).
+\]
+The constant terms $0$ and $4gD_c>0$ differ, ruling out equality on an open interval.
+\end{proof}
+The obstruction concerns exact motion with the stated stress and mass law. Proposition~\ref{p:lag} remains a statement about a scalar on a prescribed orbit. A small change of the trajectory over a finite interval is compatible with the absence of an exact scaling trajectory.
+
+\subsection{Finite-interval test with canonical stress}
+For the exponential example take $k=0$, $n=0$ and $g=10^4$. A bar over $P$ or $\J$ denotes division by $s$. Keep the geometry \eqref{init} and $\psi_0=\psi_{\vartheta,0}=0$ fixed. This requires reducing the initial fluid density as the scalar contribution increases,
+\begin{equation}
+ \bPf(0)=\frac{W_0}{a_0}-\frac{5\eta g\bar D_0}{96}.
+\end{equation}
+We compare separate runs in $\eta$ at fixed dimensionless $g$ and fixed dimensionless geometric data. The limit $\eta=0$ is a formal probe control in these rescaled equations. For positive $\eta$ the dimensionless terms entering the junction are
+\begin{equation}
+ \bPt=\bPf+\frac{\eta}{6}
+ \left[\frac{\psi_{\vartheta}^2}{2}+\frac{g\bar D_0}{16}e^{-4\psi}+
+       \frac{g\bar D}{4}(1+\psi)\right],
+ \qquad \bJ=\frac{\eta}{2}\psi_{\vartheta}^2.
+\end{equation}
+In proper time we evolve the fluid using \eqref{fluid} and compute $\bPt$ from the sum. As an independent check, in advanced time we evolve the geometry without an explicit fluid variable. With $q=\bar\mu/a^2$ the equations are
+\begin{equation}
+ \frac{\dd a}{\dd z}=\frac{1-q-d}{2},\qquad
+ \frac{\dd d}{\dd z}=d\left[\frac{3q-1-d}{a}+2\sqrt d\,\bJ\right].
+\end{equation}
+The latter equation follows from the $v$ acceleration in Appendix~\ref{app:check}. Reconstructing $\bPt=(1-q+d)/(2a\sqrt d)$ and subtracting the scalar contribution gives the fluid density for comparison.
+
+% START feedback_table
+\begin{table}[!htbp]
+\centering\small
+\caption{Prescribed transfer \eqref{fluid} at fixed initial geometry for $0\le z\le0.6$. Shifts use the $\eta=0$ control. The maximum change in $a$ uses 1,201 samples. The minimum fluid density uses 4,801 samples.}\label{tab:feedback}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\eta$ & $|\Delta z_{\rm turn}|$ & $|\Delta z_{\rm cross}|$ & $\max|\Delta a|$ & $\min\bPf$\\
+\midrule
+$0$ & $0$ & $0$ & $0$ & 0.148585\\
+$10^{-10}$ & $<10^{-11}$ & $<10^{-11}$ & $<10^{-11}$ & 0.148585\\
+$10^{-8}$ & $2.31\times10^{-11}$ & $1.19\times10^{-11}$ & $1.45\times10^{-11}$ & 0.148568\\
+$10^{-6}$ & $2.31\times10^{-9}$ & $1.19\times10^{-9}$ & $1.45\times10^{-9}$ & 0.146869\\
+$10^{-5}$ & $2.31\times10^{-8}$ & $1.19\times10^{-8}$ & $1.45\times10^{-8}$ & 0.131428\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END feedback_table
+
+
+For all rows of Table~\ref{tab:feedback}, the maximum sampled $|\chi|$ is below $7.0\times10^{-4}$ and the two formulations agree within $10^{-9}$ in the common variables at the proper-time solver nodes. With $n=0$ the potential and the fluid cancel out of the total enthalpy. At fixed initial geometry only the kinetic term enters $\bJ$. The small change in $a$ is specific to this comparison.
+
+\sect{Sensitivity and limits of the driven solutions}\label{sec:tests}
+\subsection{Initial errors and their propagation}
+For general data let $u=\psi_{\vartheta}$ and $X=\T$. An initial relative velocity $\chi_{\vartheta,0}$ requires $u_0=\chi_{\vartheta,0}-X_{\vartheta,0}$. We hold $a_0,U_0,\bar\mu_0$ fixed, hence also the initial total density at fixed $\bar k=k/s$. In each run we subtract the actual initial scalar density, including kinetic energy, from
+\[
+ \bPt(0)=\sqrt{(W_0/a_0)^2+\bar k^2}-\bar k,
+\]
+where $W_0$ is the zero-tension value in \eqref{initW}. Varying $g$ at fixed $\eta$ changes the scalar contribution. These tests do not hold the fluid density or all microscopic parameters fixed.
+
+% START sensitivity
+\begin{table}[!htbp]
+\centering\small
+\caption{Initial data at $g=10^4$, $n=k=0$. Columns 3--5 use a probe. The final column uses \eqref{fluid} at $\eta=10^{-5}$. Interior extrema include the crossing endpoint.}\label{tab:sensitivity}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\chi_0$ & $\chi_{\vartheta,0}$ & $\max|\chi|$ & $\max_{\rm in}|\chi|$ & $\max_{\rm in}|e^\chi-1|$ & $\max_{\rm in}|\chi|_{\rm finite}$\\
+\midrule
+0 & 0 & 0.0006954 & 0.0004365 & 0.0004366 & 0.0004365\\
+0.01 & 0 & 0.0100000 & 0.0084381 & 0.0084738 & 0.0084381\\
+0.05 & 0 & 0.0500000 & 0.0426942 & 0.0436187 & 0.0426942\\
+-0.05 & 0 & 0.0526097 & 0.0461053 & 0.0471846 & 0.0461053\\
+0 & 1 & 0.0070503 & 0.0059765 & 0.0059944 & 0.0059765\\
+0 & 10 & 0.0699984 & 0.0605788 & 0.0624513 & 0.0605789\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END sensitivity
+
+
+For the matched probe the largest interior fractional deviation is $0.044\%$ to two significant figures. With $\chi_0=-0.05$ it reaches $4.72\%$. A larger finite-stress displacement $(\chi_0,\chi_{\vartheta,0})=(0.3,-5)$ produces a $28.9\%$ interior deviation at $\eta=10^{-5}$. In the matched probe the sampled peaks of $|H|/m_*$, $|\dot X|/m_*$, $|\dot m_*|/m_*^2$ and $|\ddot X+3H\dot X|/m_*^2$ are respectively $0.00707$, $0.00647$, $0.0129$ and $0.000362$. The dimensionless velocity error $\chi_{\vartheta}$ ranges from $-0.0586$ to $0.0557$. Small forcing ratios alone do not suppress initial disturbances.
+
+At fixed geometry a variation $\xi=\delta\chi$ satisfies
+\begin{equation}
+ \ddot\xi+3H\dot\xi+gD e^{-4\chi}\xi=0.
+\end{equation}
+In $(\xi,\dot\xi/m_{*,0})$ the matched $g=10^4$ transfer matrix from $z=0$ to $0.6$ is
+\[
+ \begin{pmatrix}0.25845&0.81450\\-1.05357&0.32361\end{pmatrix},
+ \qquad (\sigma_1,\sigma_2)=(1.10222,0.85443).
+\]
+Its determinant equals $(a_0/a)^3$. In the finite-stress model we linearize the full constrained flow at fixed $z$ in $(a/a_0,d/d_0,\psi,u/\sqrt{g\bar D_0})$, eliminating the fluid by the angular junction. For $\eta=10^{-5}$ and $g=10^4$ the largest singular values at $0.6$ are $46.85$ for $n=0$ and $92.17$ for $n=3$. These finite-time gains depend on the norm and include initial changes to the geometry.
+
+\subsection{Potential normalization and fluid exhaustion}
+Equation~\eqref{potential} is coercive at fixed positive curvature. Along the moving minimum it gives
+\begin{equation}
+ \pot_{\min}=\alpha\Lambda_0 e^{4X}(5/4-X).
+\end{equation}
+The minimum becomes negative for $X>5/4$ and is unbounded below as $X\to\infty$. The reference trajectory reaches only $X=0.130002$. A canonical scalar satisfies $\rho_\phi+p_\phi=\dot\phi^2\geq0$, but a sufficiently negative potential can violate its weak energy condition. A negative minimum alone does not determine the actual density.
+
+For a comparison prescription take $C(\Lambda)=-\pot_{\min}$ and set
+\begin{align}
+ \widetilde{\pot}&=\pot+C=\frac{\alpha\Lambda}{4}
+   (e^{-4\chi}-1+4\chi)\geq0,\\
+ \widetilde\rho_\phi&=\rho_\phi+C,\quad
+ \widetilde p_\phi=p_\phi-C,\quad
+ \widetilde{\Src}=\Src+\dot C=\alpha\dot\Lambda\,\chi .
+\end{align}
+The inequality follows from convexity of the exponential. The scalar force is unchanged. At $n=0$, replacing $\rho_{\rm f}$ by $\rho_{\rm f}-C$ leaves the total density and pressure unchanged wherever both fluids are admissible. For $n\ne0$ the same replacement changes the total enthalpy by $-(1+w)C$. An action containing this offset would also have a different metric variation.
+
+For the example with $\eta=10^{-10}$ the peak scalar fraction of total density changes from $1.155\times10^{-6}$ to $7.86\times10^{-11}$ and peak absolute work relative to bulk loss from $1.60\times10^{-7}$ to $5.81\times10^{-11}$. We impose the same positivity rule on the redefined fluid. The resulting change of lifetime is a property of this choice of energy supply.
+
+% START depletion
+\begin{table}[!htbp]
+\centering\small
+\caption{First fluid zero under \eqref{fluid} with the appropriate work term for $n=k=0$, $g=10^4$ and matched scalar data. The two pairs refer to the original and minimum-subtracted potentials. $\vartheta$ measures elapsed proper time in units of $s^{-1}$.}\label{tab:depletion}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$\eta$ & $z_{\rm dep}$ & $\vartheta_{\rm dep}$ & $\widetilde z_{\rm dep}$ & $\widetilde \vartheta_{\rm dep}$\\
+\midrule
+$0$ & 0.671351 & 0.240217 & 0.671351 & 0.240217\\
+$10^{-5}$ & 0.661975 & 0.234778 & 0.671350 & 0.240216\\
+$8\times10^{-5}$ & 0.604847 & 0.204038 & 0.671347 & 0.240215\\
+$10^{-4}$ & 0.590371 & 0.196819 & 0.671346 & 0.240214\\
+$10^{-3}$ & 0.133438 & 0.033869 & 0.671298 & 0.240191\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END depletion
+
+
+At $\eta=0$, $W=a\bPf$ vanishes simultaneously with the fluid. With the original normalization, $\eta=10^{-4}$ exhausts the fluid before $z=0.6$, and $\eta=10^{-3}$ before turnaround. At $\eta=0.002$ the original initial fluid is already negative. No continuation past depletion is assumed. The event is a boundary of the matter prescription, with finite curvature in these runs.
+
+\subsection{Equation of state, tension and prescribed mass}
+For $\bar\mu=\bar\mu_0\exp(z+\beta z^2/2)$ define $L_\mu=1+\beta z$. In the advanced-time equations $F=1-\bar\mu/a^2+\bar k^2a^2$ and
+\begin{align}
+ a_z&=(F-d)/2,\quad \bPt=(F+d)/(2a\sqrt d)-\bar k,\nonumber\\
+ d_z&=2d\left[a(\bar D+\bar k^2)-\sqrt d(\bar k+\bPt-\bJ)\right],
+ \quad \bJ=n\bPf+\eta u^2/2 .
+\end{align}
+The fluid is reconstructed after subtracting the scalar. The proper-time calculation uses the loss $L_\mu\bar D a V^2/2$ in the scaled fluid equation and the work $\eta g\bar D X_{\vartheta}(1+\psi)/6$ or $\eta g\bar D X_{\vartheta}\chi/6$, with $X_{\vartheta}=L_\mu V/4-U/a$. The histories here have $L_\mu>0$ throughout. None is inferred from an emission mechanism.
+
+% START eos
+\begin{table}[!htbp]
+\centering\small
+\caption{Fluid dependence under \eqref{fluid} at $\eta=10^{-5}$, $k=0$ and $g=10^4$ through $z=0.6$. The final column uses the shifted potential. Each run starts at the same geometry and relative scalar data.}\label{tab:eos}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$w$ & $z_{\rm turn}$ & $z_{\rm cross}$ & $\min\bPf$ & $\max|\chi|$ & $\widetilde z_{\rm cross}$\\
+\midrule
+$-1$ & 0.379904 & 0.497075 & 0.131428 & 0.0006954 & 0.497075\\
+$-0.9$ & 0.371261 & 0.492831 & 0.143664 & 0.0007045 & 0.492781\\
+$-2/3$ & 0.350797 & 0.482367 & 0.178579 & 0.0007260 & 0.482182\\
+$0$ & 0.293232 & 0.447968 & 0.402928 & 0.0007893 & 0.447264\\
+$1/3$ & 0.266916 & 0.428275 & 0.577633 & 0.0008218 & 0.427245\\
+\bottomrule
+\end{tabular}
+\end{table}
+% END eos
+
+
+For matched data with $\eta=10^{-5}$, $g=10^4$, $n=0$ and the original normalization, varying $\beta$ at $\bar k=0$ changes the available interval. For $\beta=-1$ there is no crossing by $0.6$. For $\beta=-0.5$ crossing occurs at $0.580363$. At $\beta=0.5$ and $1$ the fluid runs out at $0.561904$ and $0.500567$, respectively, after crossing. At $\beta=0$, $\bar k=0.1$ gives crossing at $0.501411$, whereas $\bar k=0.5$ depletes at $0.584386$ before crossing. The reference value of $z_{\rm cross}$ is not universal.
+
+
+\sect{Geometric interpretation and scale hierarchy}\label{sec:geom}
+\subsection{A circle over an unchanged Vaidya base}
+The five-dimensional radial direction is already part of the embedding. To test a separate circle, introduce a positive bulk length $B(v,r)$, distinct from the localized scalar length $R$, and take
+\begin{equation}
+ \dd s_6^2=g^{(5)}_{ab}\dd x^a\dd x^b+B^2\dd y^2,\qquad y\sim y+2\pi .
+\end{equation}
+Use indices $a,b$ on the five-dimensional base. The extra nonzero connections are $\Gamma^y{}_{ay}=B_{,a}/B$ and $\Gamma^a{}_{yy}=-B\nabla^aB$. They give
+\begin{align}
+ R^{(6)}_{ab}&=R^{(5)}_{ab}-B^{-1}\nabla_a\nabla_bB,\qquad
+ R^{(6)y}{}_y=-B^{-1}\mathord{\mdlgwhtsquare}_5 B,\nonumber\\
+ \mathcal R_6&=\mathcal R_5-2B^{-1}\mathord{\mdlgwhtsquare}_5 B,\qquad
+ G^{(6)y}{}_y=-\tfrac12\mathcal R_5,\label{six}\\
+ G^{(6)}_{ab}&=G^{(5)}_{ab}-B^{-1}(\nabla_a\nabla_bB-g^{(5)}_{ab}\mathord{\mdlgwhtsquare}_5B).\nonumber
+\end{align}
+
+\begin{prop}[Rigidity for radial null dust]\label{p:circle}
+On a connected open regular bulk region let the base be exactly \eqref{metric} with $k=0$, $r>0$ and $\mu(v)>0$. Suppose $B(v,r)>0$ is smooth and the six-dimensional Einstein equations have zero cosmological constant and only a source proportional to $\dd v\otimes\dd v$, with no circle stress. Then $B$ is constant on the region.
+\end{prop}
+\begin{proof}
+The base trace of \eqref{six} gives $4\mathord{\mdlgwhtsquare}_5 B/B=0$ since both the base Einstein tensor and the source have zero base trace. The angular and $rr$ components of each vanish separately. For the unit-sphere metric $\gamma_{ij}$ the resulting Hessian equations are
+\[
+ r\gamma_{ij}(B_{,v}+F B_{,r})=0,\qquad B_{,rr}=0 ,
+\]
+where $\Gamma^a{}_{rr}=0$. Locally write $B=A_1(v)r+A_0(v)$. Multiplying the angular equation by $r^2$ after removing its prefactor gives
+\[
+ A_1' r^3+(A_0'+A_1)r^2-\mu A_1=0 .
+\]
+This holds over an interval of $r$ for each $v$ in a coordinate rectangle. Since $\mu>0$, the constant coefficient forces $A_1=0$, and then $A_0'=0$. Local constancy implies constancy on the connected region.
+\end{proof}
+
+In particular, $B\propto r\mu^{-1/4}$ fails even the angular condition in a future-trapped region with $\mu'\geq0$, since $F/r-\mu'/(4\mu)<0$. The stronger result uses the $rr$ equation as well. A smooth one-sided limit of this constant bulk field cannot follow a time-varying brane minimum. This restriction does not apply to an independent brane scalar, a changed base, a warped base factor or additional stresses that change the equations.
+
+For constant $B$ and $\mu$ with $k\ne0$, the mixed Einstein tensor equals $6k^2\delta^a_b$ on the base and $10k^2$ in the circle direction. One cosmological constant cannot source both. A wrapped brane would also have $K^y{}_y=0$ for constant $B$ while $K^\theta{}_\theta=W/r>0$, requiring appropriate anisotropic junction stress.
+
+Integration of the six-dimensional Einstein--Hilbert term gives the Jordan-frame curvature coefficient $2\pi M_6^4 B$ of mass dimension three, with an overall factor $1/2$ in the action. The Einstein-frame rescaling is $g^J_{ab}=(B/B_0)^{-2/3}g^E_{ab}$, since the curvature coefficient scales as the third power of the conformal factor. A reduction would have to determine the kinetic term, physical metric, and boundary stress of a five-dimensional wrapped worldvolume. It need not yield the localized four-dimensional field of Section~\ref{sec:probe}.
+
+\subsection{Conditional scale comparisons}
+For a separate illustration suppose that $M_{\rm Pl}^2=2\pi M_5^3R$, $f_\phi=M_{\rm Pl}$ and $R=1\,\mu{\rm m}\simeq5.07\ {\rm eV}^{-1}$ at one epoch. Taking $M_{\rm Pl}=2.435\times10^{18}\ {\rm GeV}$ gives $M_5\simeq5.71\times10^8\ {\rm GeV}$ and $g\simeq1.87\times10^{-18}\alpha$. Achieving $10^4$ would require $\alpha\simeq5.36\times10^{21}$. At $\alpha=1$ the deep-interior scale $g^{-1/2}$ in \eqref{ratebound} is about $7.32\times10^8$. This conflicts with a slow minimum relative to the mass deep inside. It gives no comparable general lower bound on the lag at crossing. The illustrative circle relation has not been derived for this radial brane, where gravitational localization remains to be shown.
+
+For the distinct $\eta=10^{-10}$ example of Section~\ref{sec:limits}, take $M_5$ as a comparison scale and $1/R$ as a hypothetical Kaluza--Klein gap. Neither is an established cutoff. On 4,801 samples over $0\le z\le0.6$, $M_5R$ ranges from $3.23\times10^3$ to $3.68\times10^3$. The maxima of $\K^{1/4}/M_5$ and $\sqrt{R_{AB}u^Au^B}/M_5$ are $2.23\times10^{-7}$ and $2.25\times10^{-7}$. The second uses $k=0$ and samples the null flux invisible to $\K$. Both $m_*R$ and $m_*e^{-2\chi}R$ stay below $0.0248$. The maximum values of $R|H|$, $R|\dot D/D|$ and $R|\dot R/R|$ are $1.54\times10^{-4}$, $6.41\times10^{-4}$ and $1.59\times10^{-4}$.
+
+The sampled maxima of $\rho_{\rm f}^{1/4}R$ and $\rho_\phi^{1/4}R$ are about $89.8$ and $1.50$ in the original convention. The latter drops to $0.136$ after subtraction. These density scales are not particle temperatures or excitation energies. A hierarchy below the putative gap therefore cannot be inferred from the fluctuation mass alone. The local dimensionless fourth derivative $\pot_{,\phi\phi\phi\phi}=16m_*^2e^{-4\chi}/f_\phi^2$ stays below $3.77\times10^{-7}$. This diagnoses a single scalar vertex. Perturbative control of the gravitational coupling, a tower of modes and radiative corrections remains unestablished.
+
+\sect{Conclusions}
+In the regular trapped interior, decreasing radius already orders events. Positive accretion extends the temporal domain of the Weyl clock across the trapping horizon into a region where radius cannot serve this purpose. In the reference example this extension includes turnaround. The geometry has one time direction. Since the induced scale factor is $r$, the interior brane contracts even when the marginal radius grows. The clock cannot account for observed cosmological expansion in this embedding.
+
+The response depends on both the potential and the trajectory. On an expanding similarity saddle the probe can approach a fixed fractional lag. For the same mass law and a vacuum-like fluid the prescribed transfer model \eqref{fluid} excludes exact constant-ratio expansion. In static contraction the limiting lag is unstable, while in the prescribed exponential example a field with $g=10^4$ and matched initial data stays close to the minimum over a finite interval through the trapping horizon. Perturbed initial data and depletion constrain this conclusion.
+
+The positive scalar length has no derived compact geometry. The radial null-dust construction of Proposition~\ref{p:circle} cannot supply a varying circle. A physical compactification would require additional dynamics and a consistent variational treatment of the boundary. The present results concern homogeneous evolution. Stability against spatially varying perturbations and a microscopic emission law remain open.
+
+\clearpage
+\appendix
+\section{Geometric and dynamical checks}\label{app:check}
+\subsection{Curvature and junction signs}
+For a spherical warped product with two-dimensional base metric $h_{ab}$, let $A_{ab}=\nabla_a\nabla_b r$ on the base. The independent contractions in five dimensions give
+\begin{equation}
+ R_{ABCD}R^{ABCD}=\left({}^{(2)}\!\mathcal R\right)^2+
+ \frac{12}{r^2}A_{ab}A^{ab}+\frac{12}{r^4}(1-F)^2 .
+\end{equation}
+In advanced coordinates,
+\[
+ {}^{(2)}\!\mathcal R=-F_{rr},\qquad
+ A_{ab}=(F_r/2)h_{ab}+(F_v/2)(\dd v)_a(\dd v)_b .
+\] The null term drops out of $A_{ab}A^{ab}=F_r^2/2$. Substitution gives $40k^4+72\mu^2/r^8$. The Ricci tensor is the sum of $-4k^2g_{AB}$ and a trace-free null term whose square vanishes. Hence $R_{AB}R^{AB}=80k^4$ and the scalar curvature is $\mathcal R=-20k^2$. The five-dimensional trace subtraction $-4R_{AB}R^{AB}/3+\mathcal R^2/6$ removes the $40k^4$ term in \eqref{weyl}.
+
+The radial acceleration of a comoving worldline in the bulk is
+\begin{equation}
+ a^r=\dot U+\tfrac12(FF_r-F_v)V^2-F_rVU
+     =\dot U+\tfrac12 F_r-\tfrac12 F_v V^2.
+\end{equation}
+Since the acceleration is normal in the two-dimensional base, $a^r=WK^\tau{}_\tau$, which gives \eqref{temporal}. Differentiating $W=r(k+P)$ instead gives
+\begin{equation}
+ \dot W=U[k+(1-n)P]-\frac{\mu' V^2}{2r^2}.
+\end{equation}
+Differentiating $W^2=U^2+F$ and using $WV-1=UV$ recovers \eqref{ode2} wherever $U\ne0$. The direct acceleration calculation covers $U=0$ as well.
+
+\subsection{Changing evolution parameter}
+The other component of the acceleration reads $a^v=\dot V+F_r V^2/2=V K^\tau{}_\tau$. For the fluid system, $d=V^{-2}$ gives
+\begin{equation}
+ \frac{\dd\ln d}{\dd v}=F_r-2\sqrt d\,[k+(1-n)P].
+\end{equation}
+In Section~\ref{sec:transfer}, replace $k+(1-n)P$ by $k+\Pt-\J$. For the fluid alone at $k=0$, substitution of $Pr=(1-q+d)/(2\sqrt d)$ proves \eqref{advanced} without division by $U$. The scalar is integrated by evolving $(\psi,\psi_{\vartheta})$ in $z$ using $\dd\vartheta/\dd z=\sqrt d$. Its acceleration in $\vartheta$ is
+\[
+ \frac{\dd\psi_{\vartheta}}{\dd\vartheta}=-3(H/s)\psi_{\vartheta}+
+ \frac{g}{4}(\bar D_0e^{-4\psi}-\bar D).
+\]
+This evolution avoids numerical second derivatives of the clock in \eqref{lag}.
+
+\subsection{An interior check on the lag equation}
+For the static example in Section~\ref{sec:clock}, $\dot{\T}=-H$,
+$\dot{\T}^{\,2}=D(1-r^2/\mu)$ and $\ddot{\T}=D+H^2$. On the strictly contracting segment $\T$ can replace proper time in \eqref{lag}. Writing $j=1-r^2/\mu$ gives \eqref{staticlag} after division by $D$. At $r^2=\mu/2$ the forcing vanishes instantaneously. The coefficient $j$ stays positive through the future trapping horizon for $k>0$. Its zero at maximum radius marks the point where the chosen clock ceases to be invertible as a smooth time coordinate. This check connects the geometric time variable directly to the scalar dynamics.
+
+\section{Numerical methods and validity criteria}\label{app:numeric}
+The reference calculation uses the explicit DOP853 method in $z$ with relative tolerance $2\times10^{-12}$ and absolute tolerance $2\times10^{-14}$. An independent integration in $\vartheta$ uses both DOP853 and implicit Radau. For Figure~\ref{fig:sim} we integrate the two-dimensional fluid system and, separately, the scalar on the exact orbit. For Figure~\ref{fig:cross} the three scalar solutions share a background and their stresses are never added. For Figure~\ref{fig:domain}, we locate the zero of $a/2-F$ on the dense solution and check that both proper-time solvers bracket the same transition. The radial rate identity \eqref{clockrate} agrees with the derivative in \eqref{clock} to within $10^{-12}$ in scaled units on the grid and at the three events.
+
+The parameter study uses 56 specified inputs, including controls repeated across comparisons. It varies $g=1,10,100,10^3,10^4$, $\eta$ between 0 and 0.002, the relative scalar data, $n$, $\bar k$, $\beta$ and the potential normalization in selected combinations. Each admissible trajectory starts with \eqref{init} and the adjustment in Section~\ref{sec:tests}. The target is $z=0.6$ except for the supply tests ($0.85$) and a short control ($0.25$). We reject nonpositive initial fluid density. We stop at the first fluid zero, $W=0$, $\sqrt d=10^{-6}$, $a=10^{-5}$, or $\K^{1/4}/s=50$. These last three are numerical guards. One deliberately lowered curvature guard of $4.6$ stops the control at $z=0.345356$. No physical cutoff is known. Of the 56 inputs, 40 reach the target, 14 exhaust the fluid, one starts inadmissibly and one reaches the lowered guard. Neither crossing nor turnaround is required.
+
+The finer DOP853 runs use relative tolerance $10^{-12}$, absolute tolerance $10^{-14}$ and maximum steps $0.001$ in $z$ and $0.0005$ in $\vartheta$. Coarser advanced-time runs double the step cap and multiply tolerances by 20. Radau checks the ten equation-of-state cases and four additional cases with relative tolerance $2\times10^{-10}$ and absolute tolerance $2\times10^{-12}$. Common fields $(a,U,\bPf,\psi,u,\vartheta)$ agree within $10^{-9}$ at overlapping proper-time nodes. Event coordinates agree within $10^{-10}$. The absolute and normalized angular residuals are below $10^{-10}$, using $1+U^2+\bar\mu/a^2+(\bar k a)^2+W^2$ as denominator. Independent Simpson quadrature of the fluid and scalar balances gives absolute residuals below $10^{-10}$ in scaled density.
+
+For the lag extrema we include endpoints, crossing and roots of $\chi_{\vartheta}$ bracketed by sign changes on 1,201 and 4,801 point grids. The largest change in a grid peak is below $4.1\times10^{-7}$. Root-refined full-interval peaks change by less than $10^{-10}$ under grid or integration refinement. The largest endpoint estimate of $m_*e^{-2\chi}\sqrt d\,\Delta z/s$ per accepted fine step is below $0.40$. These checks do not certify a supremum. Signed extrema, relative velocity, fluid and scalar densities, enthalpies and termination reasons are retained in the numerical data.
+
+For the tangent calculation the reduced Jacobian is evaluated by complex-step differentiation. Centered trajectory differences of step $2\times10^{-6}$ in the normalized coordinates reproduce the full endpoint matrices within $2\times10^{-7}$ per entry. The static tests use DOP853 with relative tolerance $10^{-11}$, absolute tolerance $10^{-14}$ and step cap $\min(0.015,0.17/\omega)$ in $X$. They end at $X=9$. The relative determinant error is below $10^{-8}$.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Israel} W. Israel, “Singular hypersurfaces and thin shells in general relativity,” \emph{Nuovo Cimento B} \textbf{44}, 1–14 (1966). Erratum \textbf{48}, 463 (1967). \href{https://doi.org/10.1007/BF02710419}{doi:10.1007/BF02710419}.
+\bibitem{Kraus} P. Kraus, “Dynamics of anti-de Sitter domain walls,” \emph{JHEP} \textbf{12}, 011 (1999). \arx{hep-th/9910149}.
+\bibitem{Muk} S. Mukohyama, T. Shiromizu and K. Maeda, “Global structure of exact cosmological solutions in the brane world,” \emph{Phys. Rev. D} \textbf{62}, 024028 (2000). Erratum \textbf{63}, 029901 (2001). \arx{hep-th/9912287}.
+\bibitem{SV} I. Savonije and E. Verlinde, “CFT and entropy on the brane,” \emph{Phys. Lett. B} \textbf{507}, 305–311 (2001). \arx{hep-th/0102042}.
+\bibitem{LS} D. Langlois, L. Sorbo and M. Rodríguez-Martínez, “Cosmology of a brane radiating gravitons into the extra dimension,” \emph{Phys. Rev. Lett.} \textbf{89}, 171301 (2002). \arx{hep-th/0206146}.
+\bibitem{GW} W. D. Goldberger and M. B. Wise, “Modulus stabilization with bulk fields,” \emph{Phys. Rev. Lett.} \textbf{83}, 4922–4925 (1999). \arx{hep-ph/9907447}.
+\bibitem{MVV} M. Montero, C. Vafa and I. Valenzuela, “The dark dimension and the swampland,” \emph{JHEP} \textbf{02}, 022 (2023). \arx{2205.12293}.
+\bibitem{RS} L. Randall and R. Sundrum, “An alternative to compactification,” \emph{Phys. Rev. Lett.} \textbf{83}, 4690–4693 (1999). \arx{hep-th/9906064}.
+\bibitem{MK} R. Maartens and K. Koyama, “Brane-world gravity,” \emph{Living Rev. Relativ.} \textbf{13}, 5 (2010). \arx{1004.3962}.
+\bibitem{Faraoni} V. Faraoni, “Evolving black hole horizons in general relativity and alternative gravity,” \emph{Galaxies} \textbf{1}, 114–179 (2013). \arx{1309.4915}.
+\bibitem{SMS} T. Shiromizu, K. Maeda and M. Sasaki, “The Einstein equations on the 3-brane world,” \emph{Phys. Rev. D} \textbf{62}, 024012 (2000). \arx{gr-qc/9910076}.
+\end{thebibliography}
+\end{document}

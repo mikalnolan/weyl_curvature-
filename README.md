@@ -1,86 +1,51 @@
 # Weyl Curvature as a Clock for Scalar Dynamics on a Five-Dimensional Vaidya Braneworld
 
-**[Read the paper (PDF, 24 pages)](Weyl_Scalar_Dynamics.pdf)** · [LaTeX source](source/Weyl_Scalar_Dynamics.tex) · [Verification results](verification.txt)
+## Typeset the article
 
-**Paper byline** · OpenAI Astra 6.3 and Claude Fable 5.2
+Extract the ZIP and keep Weyl_Scalar_Dynamics.tex, similarity.pdf, crossing.pdf and clock_domain.pdf together. Compile with XeLaTeX at least twice, repeating until references settle. All five tables and the bibliography are embedded. Python is unnecessary for typesetting.
 
-A spherical brane expands, turns around, and contracts. Its radius can take the same value twice. Can the local gravitational field distinguish those two events?
+    xelatex -interaction=nonstopmode -halt-on-error Weyl_Scalar_Dynamics.tex
+    xelatex -interaction=nonstopmode -halt-on-error Weyl_Scalar_Dynamics.tex
+    xelatex -interaction=nonstopmode -halt-on-error Weyl_Scalar_Dynamics.tex
 
-The paper studies a clock built from Weyl curvature, which measures tidal gravity. In the five-dimensional geometry used here, the clock increases along every future-directed timelike trajectory in the trapped interior. When the black hole gains mass, this property can extend beyond the trapping horizon. The same curvature also drives the changing equilibrium of a scalar field on the brane.
+On Overleaf, choose XeLaTeX and set Weyl_Scalar_Dynamics.tex as the main document. The source prefers Times New Roman when installed. It falls back to Liberation Serif, then TeX Gyre Termes. The supplied PDF uses 12-point Liberation Serif with Latin Modern Math. The three vector figures use Liberation Serif and STIX math. Page breaks can vary with fonts. The requested byline is reproduced as supplied. It does not document separate execution by either named model.
 
-## A curvature clock outside the trapping horizon
+## Run the verification suite
 
-[![Figure 3. The left panel shows where the brane enters the region with a timelike clock gradient. The right panel compares the clock rate with its lower bound.](assets/clock-domain.png)](source/clock_domain.pdf)
+Work in a fresh copy. The suite rewrites data, figures and program logs in that directory. Python 3.12.16 and the direct dependencies pinned in requirements.txt were used. Assertions must be enabled.
 
-In the reference simulation, three distinct events occur in the following order. The variable $z$ measures scaled advanced time.
+    python -m pip install -r requirements.txt
+    python validate.py > verification.txt
 
-| Event | $z$ | What changes |
-| --- | ---: | --- |
-| Clock boundary | 0.127296 | The clock gradient becomes null and then timelike while the brane is still expanding. |
-| Turnaround | 0.379904 | The brane reaches its largest radius and begins to contract. |
-| Trapping horizon | 0.497075 | The brane enters the future-trapped region. |
+The suite computes tensor identities, evolves the reference and alternative systems, compares solvers and checks the embedded tables against regenerated rows. The reference logs are verification.txt, identities.txt, reproduce.txt, feedback.txt, clock_domain.txt, stress_tests.txt and tables.txt. A failed assertion or solver failure exits the suite. The table comparison is intentionally sensitive to rounding. If a platform changes the final quoted digits, compare the underlying values before using python tables.py --update in a copy to regenerate the marked blocks. No program changes the manuscript unless that option is passed.
 
-[Figure data](source/clock_domain.csv) · [Event data](source/events.csv) · [Calculation](source/clock_domain.py)
+## From files to results
 
-How closely does the scalar length follow its moving equilibrium? At $g=10^4$, matching both the initial value and its rate of change to equilibrium gives a maximum sampled fractional error of **0.06957%** over the reference interval. Within the trapped region, the peak error is **0.044%** for these data and **4.72%** for an initial logarithmic displacement of $-0.05$. Section 8 and [the parameter study](source/scan.csv) give the comparisons.
-
-These results concern a prescribed mass history and homogeneous evolution. The clock orders events in a spacetime with one time direction. The scalar length has no established interpretation as a physical compact dimension. The finite-stress calculations assume a specified energy transfer between the scalar and fluid.
-
-## Reproduce the results
-
-The repository includes the figures and data. You can read the paper or compile the manuscript without running a simulation.
-
-For the calculations, use Python 3.12 in a virtual environment. The reference run used Python 3.12.16 and the versions in [requirements.txt](source/requirements.txt). Run the following commands from the repository root.
-
-```sh
-python -m venv .venv
-```
-
-Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell.
-
-```sh
-python -m pip install -r source/requirements.txt
-python -X utf8 source/tables.py
-```
-
-The last command checks all five manuscript tables against the included CSV files. It leaves the manuscript unchanged.
-
-For a full run, the following commands copy the source into a disposable directory and run the suite there. This keeps the checked-in figures and data intact. If `run` already exists, choose a fresh directory name in both commands. In Windows PowerShell, first set `$env:PYTHONUTF8 = "1"` for the current session.
-
-```sh
-python -c "import shutil; shutil.copytree('source', 'run')"
-python run/validate.py
-```
-
-Keep Python assertions enabled. The suite computes curvature identities, integrates the trajectories using two time variables, checks constraints and energy balances, regenerates the figures, checks the embedded tables against recomputed data, and tests the clock boundary. Each program writes a log in `run/`. Compare the terminal output with [verification.txt](verification.txt).
-
-The reference scan has 56 inputs. Forty reach the requested endpoint, 14 exhaust their fluid supply, one starts with inadmissible fluid density, and one triggers a deliberately lowered curvature limit. The suite checks all four outcomes. A blank event entry means that the trajectory never reached that event during the run. A blank comparison means the test was skipped.
-
-The checks cover the specified identities and simulated trajectories. The byline follows the AI-generated manuscript. It does not establish separate runs by either named model or independent peer review. Numerical rounding can vary across platforms. If a table check fails, compare the underlying values before changing any quoted digits.
-
-## Build the paper
-
-Use a TeX distribution with XeLaTeX, `fontspec`, `unicode-math`, and Latin Modern Math. The text uses Times New Roman when available, with Liberation Serif and TeX Gyre Termes as fallbacks. Font availability can change pagination.
-
-```sh
-cd source
-xelatex -interaction=nonstopmode -halt-on-error Weyl_Scalar_Dynamics.tex
-xelatex -interaction=nonstopmode -halt-on-error Weyl_Scalar_Dynamics.tex
-xelatex -interaction=nonstopmode -halt-on-error Weyl_Scalar_Dynamics.tex
-```
-
-The result is written to `source/Weyl_Scalar_Dynamics.pdf`. The PDF at the repository root stays unchanged. The three vector figures must remain beside the TeX file. The bibliography and tables are embedded. On Overleaf, upload the contents of `source/`, set `Weyl_Scalar_Dynamics.tex` as the main file and choose XeLaTeX.
-
-## Guide to the source files
-
-| Paper material | Programs and data |
+| Files | Purpose |
 | --- | --- |
-| Curvature, junctions and stability | [Symbolic checks](source/identities.py) |
-| Figures 1–2 and Table 1 | [Reference integration](source/reproduce.py) · [Similarity solutions](source/similarity.pdf) · [Crossing](source/crossing.pdf) · [Trajectory](source/trajectory.csv) |
-| Figure 3 | [Clock domain](source/clock_domain.py) · [Vector figure](source/clock_domain.pdf) |
-| Tables 2–5 and sensitivity tests | [Coupled equations](source/feedback.py) · [Parameter study](source/stress_tests.py) · [Scan](source/scan.csv) |
-| Contracting solutions and perturbations | [Static tests](source/static.csv) · [Transfer matrices](source/transfer.csv) |
-| Section 9.2 scale comparisons | [Original normalization](source/toy.csv) · [Shifted normalization](source/toy_shift.csv) · [Original scales](source/toy_scales.csv) · [Shifted scales](source/toy_shift_scales.csv) |
-| Reproducibility | [Verification suite](source/validate.py) · [Table checks](source/tables.py) |
+| identities.py | Direct curvature calculations in five and six dimensions, junction and constraint checks, linear stability, polynomial obstruction, potential and work identities |
+| reproduce.py, events.csv, trajectory.csv | Figures 1 and 2, Table 1, reference events and 1,201 grid values. The three probe solutions share a geometry and have separate stresses. |
+| clock_domain.py, clock_domain.csv | Figure 3 and the boundary where the clock gradient becomes timelike. The three event rows supplement the original 1,201-point grid. The lower bound is left blank where the square root would not be real. |
+| feedback.py | Advanced-time evolution of geometry and proper-time evolution of matter with termination events. A standalone run checks five stress amplitudes. |
+| stress_tests.py, scan.csv | Tables 2–5, 56 input rows with controls, failures, refinement results, finite-interval errors, minimum densities and event coordinates |
+| static.csv | Twelve static contractions, normalized transfer matrices, singular values and determinant checks |
+| transfer.csv | Matrices at the reference crossing coordinate and at the fixed endpoint, with a centered-difference comparison at the endpoint |
+| toy.csv, toy_shift.csv | 4,801 time samples of each normalization for the dimensional example. The two files ending in scales.csv summarize scale ranges. |
+| tables.py, validate.py | Table construction and automated checks |
+| Critique_Response.md, CHANGELOG.md | Scientific decisions and concise changes, separate from the article |
 
-In the CSV files, `T` denotes scaled proper time $\vartheta$, and `clock` denotes the curvature clock $\mathcal{T}$. In `scan.csv`, `x` and `v` are the initial logarithmic displacement and its scaled proper-time derivative. Setting `shift` to 1 subtracts the moving potential minimum. The `peak` and `interior` columns report absolute logarithmic lag. The `interior_fraction` column reports the largest absolute fractional error in the trapped region. Section 8 and Appendix B define the remaining diagnostics, solver tolerances and stopping criteria.
+## Review checks
+
+The review_checks directory contains copies of the two Python programs extracted from the supplied review, together with their outputs. They compare against the previous paper and use its equation numbers and notation. They do not parse the current PDF. Run python numerical_review.py and python curvature_review.py inside that directory to repeat those comparisons. The main verification suite is independent of these two review programs.
+
+## Conventions and stopping rules
+
+In scan.csv, k is k/s, x is initial logarithmic lag, v is its derivative in rescaled proper time, beta changes the mass history and shift=1 subtracts the moving potential minimum. The CSV column T and the Python variable T represent the manuscript’s scaled proper time ϑ. The variables z and T measure advanced and proper time in units of the chosen inverse growth rate. The clock is a distinct logarithm of curvature. Each case keeps initial radius, radial velocity and bulk mass fixed and recomputes the fluid. Changing k also changes the required total density. The simultaneous fluid and branch boundary at zero tension and zero scalar stress is classified as fluid depletion.
+
+A blank event or interior value means the run did not reach that event or region. A blank comparison indicates that test was not applied. Terminal rows include the limiting endpoint. Values of order machine roundoff at a fluid zero are numerical residuals. The maximum scalar-to-total ratio omits samples where the denominator is at or below 1e-14. The guard run tests the stop at a deliberately lowered curvature threshold. The caps are numerical limits with no inferred ultraviolet significance.
+
+The peak and interior columns use endpoints and extrema bracketed on the finer grid. Grid-only maxima are also included. Fractional error is exp(chi) minus one. Velocity columns are relative derivatives in T. The transfer matrices use the state norms specified in Sections 4.5 and 8.1. Their singular values depend on that choice. The moving coefficient and the fluid prescription remain model inputs.
+
+## Reproducibility scope
+
+The revised computation was run in a fresh directory extracted from the previous source archive. The original archive is unchanged. The nine pre-existing CSV files were reproduced byte for byte. The new tenth file records the clock-domain calculation. Font choices, metadata and floating-point rounding may differ elsewhere. The checks concern specified identities and trajectories and provide no independent peer review, full stability theorem or proof of a microscopic theory.
